@@ -1,7 +1,6 @@
 .lifeSection {
   padding-block: 1.25rem;
-  border-block-start: 1px solid var(--rule);
-  background: var(--edge-grain);
+  background: var(--soft-divider) center top / 100% 1px no-repeat;
 }
 
 .lifeSection h2 {

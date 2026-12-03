@@ -34,7 +34,7 @@ export default function HomePage() {
           <h3>Guildite</h3>
           <p>{guilditeSummary}</p>
           <div className={styles.links}>
-            <Link href="/projects#guildite-marketplace">Read my Guildite write-up</Link>
+            <Link href="/projects/guildite-marketplace">Read my Guildite write-up</Link>
           </div>
         </div>
         <div className={`${styles.projectPreview} pixel-frame`}>
@@ -50,7 +50,7 @@ export default function HomePage() {
         </h2>
         <p>At the Population Health Research Institute, I imaged and deployed Windows laptops, walked users through setup, and troubleshot Microsoft 365 issues in Teams and Outlook. I also supported users remotely through Microsoft Remote Help and Configuration Manager.</p>
         <div className={styles.links}>
-          <Link href="/projects#security-awareness-dashboard">See my co-op dashboard project</Link>
+          <Link href="/projects/security-awareness-dashboard">See my co-op dashboard project</Link>
         </div>
       </section>
 

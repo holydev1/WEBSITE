@@ -5,9 +5,8 @@
   gap: 0.875rem;
   padding: clamp(1.5rem, 5vw, 3.5rem);
   border: 1px solid var(--rule);
-  border-block-start-color: transparent;
-  border-inline-start: 2px solid var(--accent);
-  background: var(--edge-grain), var(--surface);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
   scroll-margin-block-start: 1.5rem;
 }
 
@@ -17,6 +16,7 @@
   inset-block-start: calc(var(--section-divider-height) / -2);
   block-size: var(--section-divider-height);
   background: var(--section-divider);
+  opacity: var(--illustrated-divider-opacity);
   image-rendering: pixelated;
   pointer-events: none;
   content: '';

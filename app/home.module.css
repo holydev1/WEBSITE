@@ -84,6 +84,7 @@
   inset-inline: 0;
   block-size: var(--section-divider-height);
   background: var(--section-divider);
+  opacity: var(--illustrated-divider-opacity);
   image-rendering: pixelated;
   pointer-events: none;
   content: '';
@@ -116,6 +117,7 @@
   inline-size: min(100%, 20rem);
   block-size: 2rem;
   background: url('/illustrations/dividers/jump-rope.png') center / 100% 8rem no-repeat;
+  opacity: var(--illustrated-divider-opacity);
   image-rendering: pixelated;
   transform: translate(-50%, -50%);
   pointer-events: none;

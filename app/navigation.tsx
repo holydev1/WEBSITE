@@ -99,13 +99,14 @@ export default function Navigation() {
         <ul className={styles.panel}>
           {destinations.map(({ label, href, illustration }) => {
             const current = pathname === href;
+            const currentSection = href === '/projects' && pathname.startsWith('/projects/');
 
             return (
               <li key={href}>
                 <Link
                   href={href}
                   className={styles.link}
-                  aria-current={current ? 'page' : undefined}
+                  aria-current={current ? 'page' : currentSection ? 'location' : undefined}
                   onNavigate={() => {
                     if (current) trigger.current?.focus();
                     close();

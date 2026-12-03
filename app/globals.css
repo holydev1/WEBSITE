@@ -24,20 +24,20 @@
 
 :root {
   color-scheme: dark;
-  --background: #20231c;
-  --surface: #2b2c23;
-  --text: #f4eddf;
-  --muted: #cdc2ab;
-  --accent: #edba84;
-  --focus: #ffdda9;
-  --rule: #76654e;
-  --grain: #665740;
-  --edge-grain:
-    linear-gradient(90deg, var(--grain) 2px, transparent 2px) 1px 0 / 19px 2px repeat-x,
-    linear-gradient(90deg, var(--grain) 1px, transparent 1px) 7px 3px / 13px 1px repeat-x,
-    linear-gradient(90deg, var(--grain) 2px, transparent 2px) 5px 6px / 31px 1px repeat-x;
+  --background: #251b17;
+  --surface: #34251f;
+  --surface-raised: #3d2b23;
+  --text: #f6e9de;
+  --muted: #d3bcad;
+  --accent: #f2b991;
+  --focus: #ffdab9;
+  --rule: #795a4a;
+  --panel-radius: 1.125rem;
+  --artwork-radius: 0.75rem;
+  --soft-divider: linear-gradient(90deg, transparent, var(--rule) 16%, var(--rule) 84%, transparent);
   --section-divider: url('/illustrations/dividers/barbell.png') center / min(100%, 30rem) 4.75rem no-repeat;
   --section-divider-height: 1.25rem;
+  --illustrated-divider-opacity: 0.6;
   --heading: Society, Georgia, 'Times New Roman', serif;
   --sans: Barlow, system-ui, sans-serif;
   --gutter: clamp(1rem, 5vw, 4rem);
@@ -55,7 +55,7 @@
 
 body {
   margin: 0;
-  background: var(--background);
+  background: radial-gradient(ellipse 56rem 32rem at 50% 0, #36251e, transparent) no-repeat, var(--background);
   color: var(--text);
   font-family: var(--sans);
   font-size: 1rem;
@@ -113,28 +113,14 @@ a:hover {
   outline-offset: 3px;
 }
 
-.pixel-frame {
-  --frame-corner: 0.5rem;
-  position: relative;
-  border: 1px solid var(--rule);
-  background-color: var(--surface);
-  clip-path: polygon(
-    0 var(--frame-corner), var(--frame-corner) var(--frame-corner),
-    var(--frame-corner) 0, calc(100% - var(--frame-corner)) 0,
-    calc(100% - var(--frame-corner)) var(--frame-corner), 100% var(--frame-corner),
-    100% calc(100% - var(--frame-corner)), calc(100% - var(--frame-corner)) calc(100% - var(--frame-corner)),
-    calc(100% - var(--frame-corner)) 100%, var(--frame-corner) 100%,
-    var(--frame-corner) calc(100% - var(--frame-corner)), 0 calc(100% - var(--frame-corner))
-  );
+a:focus-visible {
+  border-radius: 0.2rem;
 }
 
-.pixel-frame::before {
-  position: absolute;
-  inset: 0.5rem;
+.pixel-frame {
   border: 1px solid var(--rule);
-  background: var(--edge-grain);
-  pointer-events: none;
-  content: '';
+  border-radius: var(--panel-radius);
+  background-color: var(--surface);
 }
 
 .container {
@@ -156,9 +142,32 @@ main.container {
   inset-block-end: calc(var(--section-divider-height) / -2);
   block-size: var(--section-divider-height);
   background: var(--section-divider);
+  opacity: var(--illustrated-divider-opacity);
   image-rendering: pixelated;
   pointer-events: none;
   content: '';
+}
+
+.site-footer {
+  padding-block: 0.75rem 1.5rem;
+  background: var(--soft-divider) center top / 100% 1px no-repeat;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--accent);
+}
+
+.site-footer a:hover {
+  color: var(--focus);
 }
 
 .skip-link {
@@ -167,6 +176,7 @@ main.container {
   inset-block-start: 0.75rem;
   inset-inline-start: var(--gutter);
   padding: 0.5rem 0.75rem;
+  border-radius: var(--artwork-radius);
   background: var(--surface);
   color: var(--text);
   font: 1rem var(--sans);

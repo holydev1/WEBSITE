@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import Item1 from '../item-1';
+import Link from 'next/link';
+import Illustration from '../illustration';
 import PreviewPage from '../preview-page';
 import { projects } from './project-content';
+import ProjectVisual from './project-visual';
 import styles from './projects.module.css';
 
 export const metadata: Metadata = { title: 'Projects' };
 
-// app/projects/page.tsx maps to /projects and supplies project-specific text to PreviewPage.
 export default function ProjectsPage() {
   return (
     <>
@@ -16,22 +17,31 @@ export default function ProjectsPage() {
         description="Selected work and project write-ups."
       />
       <ul className={styles.index} aria-label="Project index" role="list">
-        {projects.map((project) => (
-          <li key={project.id}>
-            <Item1 id={project.id} title={project.title} description={project.summary} illustration={project.illustration}>
-              <ul className={styles.tags} aria-label="Project tags" role="list">
-                {project.tags.map((tag) => <li key={tag}>#{tag}</li>)}
-              </ul>
-              <p><strong>My role.</strong> {project.role}</p>
-              <ul>
-                {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
-              </ul>
-              {project.note && <p><strong>{project.note.label}.</strong> {project.note.text}</p>}
-              {project.link && <p><a href={project.link.href}>{project.link.label}</a></p>}
-              {project.repoPending && <div className={styles.repoPending}>Repository link pending</div>}
-            </Item1>
-          </li>
-        ))}
+        {projects.map((project) => {
+          const featured = project.id === 'guildite-marketplace';
+          const href = `/projects/${project.id}`;
+
+          return (
+            <li key={project.id} id={project.id} className={featured ? styles.featured : styles.row}>
+              <div className={styles.artwork} aria-hidden="true">
+                {project.visual
+                  ? <ProjectVisual kind={project.visual} compact />
+                  : <Illustration name={project.illustration ?? 'projects'} />}
+              </div>
+              <div className={styles.entry}>
+                <h2><Link href={href}>{project.title}</Link></h2>
+                <p>{project.descriptor}</p>
+                {(featured || project.link || project.repoPending) && (
+                  <div className={styles.actions}>
+                    {featured && <Link href={href}>Read write-up</Link>}
+                    {project.link && <a href={project.link.href}>{project.link.label}</a>}
+                    {project.repoPending && <span>Repository link pending</span>}
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

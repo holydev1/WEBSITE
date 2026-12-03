@@ -1,5 +1,6 @@
 // Type-only imports give TypeScript information without importing runtime values.
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Navigation from './navigation';
 import './globals.css';
@@ -25,6 +26,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main className="container" id="main-content" tabIndex={-1}>
           {children}
         </main>
+        <footer className="site-footer container">
+          <nav aria-label="Footer navigation">
+            <Link href="/projects">Projects</Link>
+            <Link href="/skills">Skills</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+        </footer>
       </body>
     </html>
   );
