@@ -68,22 +68,23 @@ export const projects: Project[] = [
   {
     id: 'red-bull-can-detection-robot',
     title: 'Red Bull Can Detection Robot',
-    summary: 'For a Brock University robotics project, our team set out to build a robot that could find Red Bull cans, pick them up, and move them to a drop area. My part was training the object detector for the robot’s camera feed.',
+    summary: 'For our Brock University robotics final, we built a desktop control interface that could identify Red Bull cans in the robot’s live camera feed. The operator could drive the robot and trigger preset arm routines to grab, lift, rotate, and drop a can. Our team earned full marks on the lab.',
     role: 'I worked on the Python training script and ran the YOLO training and validation pipeline.',
     illustration: 'redbull-robot',
     tags: ['school', 'robotics', 'computer-vision', 'python', 'yolo'],
     contributions: [
-      'I fine-tuned pretrained YOLO11n weights with Ultralytics using the provided labelled Red Bull images. The detector draws bounding boxes around cans so the team’s control interface can show where they are in the camera image.',
+      'I fine-tuned a pretrained YOLO11n object detector with Ultralytics using the provided labelled Red Bull images.',
       'For the second run, I configured rotation up to 20 degrees, scaling, and horizontal flips to vary can angle and size during training.',
-      'The training script evaluates the best checkpoint on the validation set and saves example predictions with boxes drawn. I saved the second run’s weights, metrics, and plots in the project repository.',
+      'I saved the second training run’s weights, validation metrics, and plots in the project repository so we could review how the detector performed.',
+      'Our team integrated the detector into a Python Tkinter GUI that overlays bounding boxes and confidence scores on the live feed and displays a can count. The arm buttons send preset sequences of servo positions through rosbridge.',
     ],
     note: {
-      label: 'Validation results',
-      text: 'The second run reached 99.5% mean average precision at a 50% box-overlap threshold (mAP50) and 74.3% averaged across overlap thresholds from 50% to 95%. Both scores come from the labelled image validation set. The project notes leave the live robot-camera results unrecorded.',
+      label: 'Demo and validation',
+      text: 'The detector successfully identified Red Bull cans during our live robot demo. In a separate evaluation on labelled images, the second training run reached 99.5% mean average precision at a 50% box-overlap threshold (mAP50) and 74.3% averaged across overlap thresholds from 50% to 95% (mAP50–95).',
     },
     link: {
       href: 'https://github.com/holydev1/COSC-3P71-Final-Lab',
-      label: 'GitHub repository (access required)',
+      label: 'View the final lab on GitHub',
     },
   },
   {
